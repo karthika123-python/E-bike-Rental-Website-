@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body{
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            padding: 0;
+            background-color: white;
+        }
+        .header{
+            background-color: gainsboro;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: 10px;
+            height: 130px;
+            padding: 5px;
+            position: relative;
+        }
+        .logo{
+            margin-bottom: -80px;
+            position: relative;
+        }
+        .logo img{
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            top: -70px;
+            right: 20px;
+        }
+        h2{
+            font-size: 25px;
+            font-weight: 500;
+        }
+        .green{
+            color: seagreen;
+        }
+        .search{
+            display: flex;
+            background-color: white;
+            position: relative;
+            border-radius: 20px;
+        }
+        .search input{
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            padding: 15px 20px;
+            width: 450px;
+        }
+        .search input::placeholder{
+            font-size:20px;
+            color: black;
+        }
+        .search i{
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            font-size: 20px;
+        }
+        .top_icons{
+            display: flex;
+            gap: 60px;
+            font-size: 45px;
+            color: black;
+            font-size: 30px;
+            margin-left: -70px;
+        }
+        .notification {
+  display: none;
+  background-color: #4CAF50;
+  color: black;
+  padding: 20px 40px;
+  border-radius: 12px;
+  width: 70%;
+  max-width: 900px;
+  margin: 20px auto;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+  z-index: 1000;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: white;
+}
+        .owner img{
+            width: 80px;
+            height: 80px;
+            margin-left: -70px;
+        }
+        a{text-decoration: none;color: black;}
+        .contact{
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 15px;
+            font-size: 20px;
+            position: absolute;
+            top: -10px;
+            right: 20px;
+        }
+        .contact i{
+            font-size: 30px;
+        }
+        .navbar{
+            background-color: seagreen;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            position: absolute;
+            bottom: -30px;
+            right: 525px;
+        }
+        nav{
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .navbar a{
+            text-decoration: none;
+            color: white;
+        }
+        .top{
+            display: flex;
+            justify-content: space-evenly;
+            gap: 40px;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: gainsboro;
+        }
+        .left img{
+            width: 170px;
+            height: 170px;
+            border-radius: 12px;
+        }
+        .heading{
+            letter-spacing: 1.2;
+            font-size: 26px;
+            font-weight: 800;
+            text-align: center;
+        }
+        .top p{
+            font-size: 16px;
+            text-align: center;
+        }
+        .get-btn{
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            font-size: 18px;
+            border-radius: 8px;
+            margin-left: 130px;
+        }
+        .right img{
+            width: 220px;
+            height: 180px;
+        }
+        .container{
+            background-color: gainsboro;
+            padding: 30px;
+            margin-top: 20px;
+        }
+        h1{
+            font-size: 26px;
+            font-weight: 800;
+            text-align: center;
+            margin: 40px;
+        }
+        .container1 p{
+            font-size: 14px;
+            text-align: center;
+            margin: 30px;
+        }
+        .container1{
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: 20px;
+        }
+        .cards{
+            text-align: center;
+        }
+        .cards img{
+            width: 160px;
+            height: 150px;
+        }
+        h3{
+            font-size: 20px;
+        }
+        .price{color: #4CAF50;font-size: 18px;font-weight: 600;}
+        .rent-btn{
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            font-size: 18px;
+            border-radius: 8px;
+        }
+        .testimonial-card{
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+            width: 300px;
+            height: auto;
+            text-align: center;
+        }
+        .testimonial-card h4{
+            font-size: 20px;
+        }
+        .testimonial-card p{
+            font-size: 18px;
+        }
+        .testimonial-card img{
+            width: 80px;
+            height: 80px;
+        }
+        .stars{
+            color: gold;
+            font-size: 25px;
+        }
+        .btns{
+            display: flex;
+            justify-content: center;
+            align-self: center;
+            gap: 20px;
+        }
+        .empty{
+            background-color: white;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+        .subscribe{
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+        .footer{
+            background-color: black;
+            padding: 30px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        .footer ul{
+            display: flex;
+            justify-content: space-evenly;
+            align-items: stretch;
+            gap: 150px;
+            list-style-type: none;
+            color: white;
+        }
+        .card{
+            background-color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 20px;
+            width: 250px;
+            height: 115px;
+            color: black;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        .logos{
+            margin-bottom: -80px;
+        }
+        .logos img{
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            top: 60px;
+            right: 100px;
+        }
+        .footer h3{
+            font-size: 20px;
+            font-weight: 400;
+        }
+        .social_media{
+            background-color: white;
+            color: seagreen;
+            border: none;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            font-size: 20px;
+        }
+        .social_media i{
+            margin-left: 20px;
+        }
+        .copyright{
+            text-align: center;
+            border: none;
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+        }
+        @media (max-width: 992px) {
+           .header {
+            flex-wrap: wrap;
+            justify-content: center;
+            height: auto;
+         }
+            .search input {
+            width: 300px;
+         }
+        .navbar {
+            position: static;
+            text-align: center;
+            margin-top: 10px;
+         }
+         .top {
+            flex-wrap: wrap;
+            text-align: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .left img,
+        .right img {
+            width: 200px;
+            height: auto;
+        }
+        .heading {
+            font-size: 24px;
+        }
+        .get-btn {
+            margin-left: 0;
+            margin-top: 15px;
+        }
+        .container1 {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .cards {
+            width: 250px;
+        }
+        .cards img {
+            width: 150px;
+            height: 140px;
+        }
+        .testimonial-card {
+            width: 250px;
+            padding: 15px;
+        }
+        .testimonial-card img {
+            width: 70px;
+            height: 70px;
+        }
+        .footer ul {
+            flex-wrap: wrap;
+            gap: 20px;
+         }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+         }
+        .search {
+            width: 90%;
+         }
+        .search input {
+            width: 100%;
+         }
+        nav {
+            flex-direction: column;
+            gap: 10px;
+         }
+        .top {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .left img,
+        .right img {
+            width: 180px;
+            height: auto;
+        }
+        .heading {
+           font-size: 22px;
+        }
+        .get-btn {
+            margin: 10px auto;
+        }
+        .container1 {
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .cards {
+            width: 80%;
+        }
+        .cards img {
+            width: 180px;
+            height: 150px;
+        }
+        .rent-btn {
+            width: 100%;
+        }
+        .container1 .cards {
+            width: 90%;
+        }
+        .testimonial-card {
+            width: 85%;
+            text-align: center;
+        }
+        .testimonial-card img {
+            width: 70px;
+            height: 70px;
+        }
+        .stars {
+            font-size: 20px;
+        }
+        .btns {
+            flex-direction: column;
+            align-items: center;
+        }
+        .empty, .subscribe {
+            width: 80%;
+        }
+        .footer ul {
+           flex-direction: column;
+           align-items: center;
+         }
+        .social_media i {
+           margin: 0 8px;
+         }
+        .copyright{
+           font-size: 14px;
+         }
+        }
+    </style>
+</head>
+<body>
+     <div class="header">
+        <div class="logo">
+            <img src="Frame 409.png" alt="logo">
+            <h2>Metro<span class="green">Bike</span></h2>
+        </div>
+        <div class="search">
+            <input type="text" placeholder="Search">
+            <i class="fa fa-search"></i>
+        </div>
+        <div class="top_icons">
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>      
+            <i class="fas fa-bell"></i> 
+        </div>
+        <div class="owner">
+            <img src="Photo by Aatik Tasneem.png" alt="Owner">
+        </div>
+        <a href="contactus.html">
+            <div class="contact">
+              <h4>24/7</h4>
+              <i class="fas fa-headset"></i>
+            </div>
+        </a>
+        <div class="navbar">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="prices.html">Prices</a>
+                <a href="blog.html">Blog</a>
+                <a href="aboutus.html">About US</a>
+                <a href="contactus.html">Contact Us</a>
+            </nav>
+        </div>
+    </div>
+    <div class="top">
+        <div class="left">
+            <img src="ather-energy-VJcqJqpdXMY-unsplash 1.png" alt="Image">
+        </div>
+        <div class="mid">
+            <h1 class="heading"><span class="green">Rent an</span> Electeic Bike</h1>
+            <p>Explore the city with ease and convinience</p>
+            <a href="prices.html"><button class="get-btn">Get Started</button></a>
+        </div>
+        <div class="right">
+            <img src="image 1.png" alt="Image">
+        </div>
+    </div>
+    <div class="container">
+        <h1>Find the Best E-Bikes</h1>
+        <p>Browse through our selection of top-rated E-Bikes find the perfect ride you needs.</p>
+        <div class="container1">
+            <div class="cards">
+                <img src="ather-energy-LeavJNm2lFw-unsplash 1.png" alt="Image">
+                <h3>Mountain E-Bikes</h3>
+                <p class="price">$ 7.00/hrs</p>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+            <div class="cards">
+                <img src="amanz-vDtJgDeXK-o-unsplash 2.png" alt="Image">
+                <h3>Mountain E-Bikes</h3>
+                <p class="price">$ 7.00/hrs</p>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+            <div class="cards">
+                <img src="cardmapr-nl-FVmRfmdvUKA-unsplash 1.png" alt="Image">
+                <h3>Compact E-Bikes</h3>
+                <p class="price">$ 10.00/hrs</p>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+            <div class="cards">
+                <img src="amanz-vDtJgDeXK-o-unsplash 2.png" alt="Image">
+                <h3>Mountain E-Bikes</h3>
+                <p class="price">$ 7.00/hrs</p>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+            <div class="cards">
+                <img src="ather-energy-LeavJNm2lFw-unsplash 1.png" alt="Image">
+                <h3>City E-Bikes</h3>
+                <p class="price">$ 5.00/hrs</p>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+            <div class="cards">
+                <img src="cardmapr-nl-FVmRfmdvUKA-unsplash 1.png" alt="Image">
+                <h3>Compact E-Bikes</h3>
+                <p class="price">$ 10.00/hrs</p>
+                <button class="rent-btn">Rent Now</button>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Why Choose Metro Bike ?</h1>
+        <div class="container1">
+            <div class="cards">
+                <img src="ChatGPT Image Jun 30, 2025, 03_33_07 PM 1.png" alt="Image">
+                <h4>Eco-Friendly travel</h4>
+            </div>
+            <div class="cards">
+                <img src="ChatGPT Image Jun 30, 2025, 03_50_32 PM 1.png" alt="Image">
+                <h4>Affordable-Rates</h4>
+            </div>
+            <div class="cards">
+                <img src="ChatGPT Image Jun 30, 2025, 03_44_04 PM 1.png" alt="Image">
+                <h4>App-Tracking</h4>
+            </div>
+            <div class="cards">
+                <img src="ChatGPT Image Jun 30, 2025, 03_38_31 PM 1.png" alt="Image">
+                <h4>24/7 Support</h4>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Customer Reviews</h1>
+        <div class="container1">
+            <div class="testimonial-card">
+                <img src="Photo by Patrick T'Kindt.png" alt="Image">
+                <h4>Aman.P</h4>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p>Great and excellent service.</p>
+            </div>
+            <div class="testimonial-card">
+                <img src="Photo by Lesly Juarez.png" alt="Image">
+                <h4>David.P</h4>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p>Great and excellent service.</p>
+            </div>
+            <div class="testimonial-card">
+                <img src="Photo by H Liu.png" alt="Image">
+                <h4>Gopi.P</h4>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p>Flexible service.</p>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Subscribe</h1>
+        <p>Get the latest deals & update straight to your inbox.</p>
+        <div class="btns">
+            <button class="empty">Enter Your Email</button>
+            <button class="subscribe">Subscribe</button>
+        </div>
+    </div>
+    <div class="footer">
+        <ul>
+            <li class="card">
+                <div class="logos">
+                   <img src="Frame 409.png" alt="logo">
+                   <h2>Metro<span class="green">Bike</span></h2>
+                </div>
+            </li>
+            <li>
+                <h3>About US</h3>
+                <p>Our Services</p>
+                <p>Contact</p>
+                <p>Terms & Conditions</p>
+            </li>
+            <li>
+                <h3>Categories</h3>
+                <p>Mountain Bikes</p>
+                <p>City Bikes</p>
+                <p>Compact Bikes</p>
+                <p>Ebike</p>
+            </li>
+            <li>
+                <h3><i class="fa-solid fa-phone"></i> Contact Us</h3>
+                <p>(123) 8940-985498</p>
+                <p>Anyway USA 1234</p>
+                <p><i class="fa-solid fa-envelope-circle-check"></i> info@metrobike.com</p>
+                <p>Follow us:</p>
+                <div class="social_media">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+            </li>
+        </ul>
+        <div class="copyright">
+            <p>&copy; 2025 Metro Ebike. All rights reserved.</p>
+        </div>
+    </div>
+    <div id="notificationBox" class="notification">
+        <b>Notification : E-Bike Rental</b>
+        <p>Your Ride is Ready!</p>
+        <p>Your e-bike booking is confirmed. Get ready to explore the city with zero emissions and maximum fun.</p>
+        <p><strong>Pickup Location: </strong>EcoStation</p>
+        <p><strong>Start Time: </strong>Today at 3:00 PM</p>
+        <span class="close-btn" onclick="closeNotification()">&times;</span>
+    </div>
+    <script>
+  // Function to show the notification when bell icon is clicked
+  document.querySelector(".fa-bell").addEventListener("click", function() {
+    const box = document.getElementById("notificationBox");
+    box.style.display = "block";
+
+    // Auto hide after 5 seconds 
+    setTimeout(() => {
+      box.style.display = "none";
+    }, 5000);
+  });
+
+  // Close button function
+  function closeNotification() {
+    document.getElementById("notificationBox").style.display = "none";
+  }
+</script>
+</body>
+</html>

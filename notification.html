@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification</title>
+    <style>
+.notification {
+  display: none;
+  background-color: #4CAF50;
+  color: black;
+  padding: 20px 40px;
+  border-radius: 12px;
+  width: 70%;
+  max-width: 900px;
+  margin: 20px auto;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+  z-index: 1000;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: white;
+}
+    </style>
+</head>
+<body>
+    <div id="notificationBox" class="notification">
+        <b>Notification : E-Bike Rental</b>
+        <p>Your Ride is Ready!</p>
+        <p>Your e-bike booking is confirmed. Get ready to explore the city with zero emissions and maximum fun.</p>
+        <p><strong>Pickup Location: </strong>EcoStation</p>
+        <p><strong>Start Time: </strong>Today at 3:00 PM</p>
+        <span class="close-btn" onclick="closeNotification()">&times;</span>
+    </div>
+    <script>
+  // Function to show the notification when bell icon is clicked
+  document.querySelector(".fa-bell").addEventListener("click", function() {
+    const box = document.getElementById("notificationBox");
+    box.style.display = "block";
+
+    // Auto hide after 5 seconds 
+    setTimeout(() => {
+      box.style.display = "none";
+    }, 5000);
+  });
+
+  // Close button function
+  function closeNotification() {
+    document.getElementById("notificationBox").style.display = "none";
+  }
+</script>
+</body>
+</html>
